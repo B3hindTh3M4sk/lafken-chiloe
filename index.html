@@ -146,7 +146,7 @@ function ocho(v) {
   if (d.length > 8) d = d.replace(/^(569|9)(?=\d{8}$)/, '');
   return d.slice(0, 8);
 }
-$('cel').addEventListener('beforeinput', function (e) { if (e.inputType === 'insertText' && /\D/.test(e.data || '')) e.preventDefault(); });
+$('cel').addEventListener('beforeinput', function (e) { if (e.inputType === 'insertText' && /^\D+$/.test(e.data || '')) e.preventDefault(); });
 $('cel').addEventListener('input', function () { var v = ocho(this.value); if (v !== this.value) this.value = v; });
 $('form').addEventListener('submit', function (e) {
   e.preventDefault();
